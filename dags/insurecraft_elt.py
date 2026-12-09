@@ -71,6 +71,12 @@ def insurecraft_elt():
     #         bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
     #         env=DBT_ENV, append_env=True   (keeps the passwords from .env and adds the dbt output folders)
 
+    dbt_build = BashOperator(
+        task_id="dbt_build",
+        bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
+        env=DBT_ENV, append_env=True
+    )
+
     # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
 
     claims = extract_load_claims()
