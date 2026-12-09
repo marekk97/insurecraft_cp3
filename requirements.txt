@@ -1,0 +1,7 @@
+# Needed inside the Airflow sandbox image as well as for run_local.py
+pandas>=2.2
+SQLAlchemy>=2.0
+psycopg[binary]>=3.1
+requests>=2.31
+python-dotenv>=1.0
+dbt-postgres>=1.8,<2.0   # dbt Core v1: the v2/Fusion engine does not support Postgres yet
