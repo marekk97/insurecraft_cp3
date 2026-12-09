@@ -72,7 +72,7 @@ def insurecraft_elt():
     #         env=DBT_ENV, append_env=True   (keeps the passwords from .env and adds the dbt output folders)
 
     # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
-    def elt_taks() -> dict:
+    def reconcile() -> dict:
         # import the reconcile task
         from insurance_etl import elt_tasks
         return elt_tasks.reconcile()
