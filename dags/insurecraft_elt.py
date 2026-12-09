@@ -93,6 +93,7 @@ def insurecraft_elt():
     )
 
     # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
+    @task
     def reconcile() -> dict:
         # import the reconcile task
         from insurecraft_etl import elt_tasks
