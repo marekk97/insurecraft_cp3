@@ -68,28 +68,64 @@ def insurecraft_elt():
     #         following the pattern above.
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 =======
 >>>>>>> origin
+=======
+>>>>>>> 1020b3da954a9f7e07f9647a22ec72959e78d5c5
     @task
     def extract_load_payments() -> int:
         # Import load.py 
         from insurecraft_etl import elt_tasks
         return elt_tasks.extract_load_payments()
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> cp3-elt-start
 =======
 >>>>>>> origin
+=======
+
+    @task
+    def extract_load_policyholders() -> int:
+        from insurecraft_etl import elt_tasks
+        return elt_tasks.extract_load_policyholders()
+
+    @task
+    def lookup_load_postcodes() -> int:
+        from insurecraft_etl import elt_tasks
+        return elt_tasks.lookup_load_postcodes()
+>>>>>>> 1020b3da954a9f7e07f9647a22ec72959e78d5c5
 
     # TODO 2 (Wednesday afternoon onwards): a BashOperator called dbt_build with
     #         bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
     #         env=DBT_ENV, append_env=True   (keeps the passwords from .env and adds the dbt output folders)
 
-    # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
+    dbt_build = BashOperator(
+        task_id="dbt_build",
+        bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir .",
+        env=DBT_ENV, append_env=True
+    )
 
+    # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
+    def reconcile() -> dict:
+        # import the reconcile task
+        from insurecraft_etl import elt_tasks
+        return elt_tasks.reconcile()
+        
     claims = extract_load_claims()
     # TODO 4: dependencies. Postcodes can only be looked up after policyholders are loaded.
     #         dbt_build waits for every load; reconcile runs after dbt_build.
+    payments = extract_load_payments()
+    policyholders = extract_load_policyholders()
+    postcodes = lookup_load_postcodes()
+
+    policyholders >> postcodes
+
+    [claims, payments, policyholders, postcodes] >> dbt_build
+
+    dbt_build >> reconcile()
+    
 
 
 insurecraft_elt()
