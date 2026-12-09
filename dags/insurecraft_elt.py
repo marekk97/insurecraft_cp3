@@ -65,7 +65,7 @@ def insurecraft_elt():
         return elt_tasks.extract_load_claims()
 
     # TODO 1: tasks for extract_load_payments, extract_load_policyholders and lookup_load_postcodes,
-    #         following the pattern above.
+    #         following the pattern above.git 
 
     # TODO 2 (Wednesday afternoon onwards): a BashOperator called dbt_build with
     #         bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
