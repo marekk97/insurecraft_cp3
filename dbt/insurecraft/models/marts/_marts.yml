@@ -1,9 +1,42 @@
 version: 2
 
+# TODO: add tests for policy_ref (not null), peril and status (accepted_values), total_paid (not null).
+
 models:
   - name: claims_summary
     description: One row per valid claim, joined to its policy and location, with payment and timing metrics.
     columns:
       - name: claim_id
         data_tests: [unique, not_null]
-      # TODO: add tests for policy_ref (not null), peril and status (accepted_values), total_paid (not null).
+      - name: policy_ref
+        data_tests: [not_null]
+      - name: product
+      - name: claim_type
+      - name: peril
+        data_tests:
+          - accepted_values:
+              arguments: 
+                values: ['Storm', 'Accidental damage', 'Flood', 'Escape of water', 'Fire', 'Subsidence', 'Theft']
+      - name: region
+      - name: local_authority
+      - name: latitude
+      - name: longitude
+      - name: loss_date
+      - name: reported_date
+      - name: days_to_report
+      - name: status
+         data_tests:
+           - accepted_values:
+               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+                 values: ['Declined', 'Settled', 'Open', 'Reopened', 'Closed']   
+      - name: days_open
+      - name: total_paid
+          data_tests: [not_null]
+      - name: payment_count
+             
+      
+
+      
+
+
+

@@ -72,6 +72,12 @@ def insurecraft_elt():
         # Import load.py 
         from insurecraft_etl import elt_tasks
         return elt_tasks.extract_load_payments()
+<<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> cp3-elt-start
+=======
+>>>>>>> origin
+=======
 
     @task
     def extract_load_policyholders() -> int:
@@ -82,6 +88,7 @@ def insurecraft_elt():
     def lookup_load_postcodes() -> int:
         from insurecraft_etl import elt_tasks
         return elt_tasks.lookup_load_postcodes()
+>>>>>>> 1020b3da954a9f7e07f9647a22ec72959e78d5c5
 
     # TODO 2 (Wednesday afternoon onwards): a BashOperator called dbt_build with
     #         bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
