@@ -1,0 +1,14 @@
+# Credentials come from environment variables: never type them into this file.
+insurecraft:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('INSURECRAFT_DB_HOST') }}"
+      port: "{{ env_var('INSURECRAFT_DB_PORT', '5432') | as_number }}"
+      user: "{{ env_var('INSURECRAFT_DB_USER') }}"
+      password: "{{ env_var('INSURECRAFT_DB_PASSWORD') }}"
+      dbname: "{{ env_var('INSURECRAFT_DB_NAME') }}"
+      schema: "{{ env_var('TARGET_SCHEMA') }}"
+      role: "{{ env_var('INSURECRAFT_DB_ROLE', 'insurecraft_learner') }}"   # same shared role as the load tasks
+      threads: 4
