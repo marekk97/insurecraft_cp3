@@ -65,11 +65,26 @@ def insurecraft_elt():
         return elt_tasks.extract_load_claims()
 
     # TODO 1: tasks for extract_load_payments, extract_load_policyholders and lookup_load_postcodes,
+<<<<<<< HEAD
     #         following the pattern above.git 
+=======
+    #         following the pattern above.
+    @task
+    def extract_load_payments() -> int:
+        # Import load.py 
+        from insurecraft_etl import elt_tasks
+        return elt_tasks.extract_load_payments()
+>>>>>>> cp3-elt-start
 
     # TODO 2 (Wednesday afternoon onwards): a BashOperator called dbt_build with
     #         bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
     #         env=DBT_ENV, append_env=True   (keeps the passwords from .env and adds the dbt output folders)
+
+    dbt_build = BashOperator(
+        task_id="dbt_build",
+        bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
+        env=DBT_ENV, append_env=True
+    )
 
     # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
     def reconcile() -> dict:
