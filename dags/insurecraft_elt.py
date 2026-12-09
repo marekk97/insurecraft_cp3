@@ -65,9 +65,7 @@ def insurecraft_elt():
         return elt_tasks.extract_load_claims()
 
     # TODO 1: tasks for extract_load_payments, extract_load_policyholders and lookup_load_postcodes,
-<<<<<<< HEAD
     #         following the pattern above.git 
-=======
     #         following the pattern above.
     @task
     def extract_load_payments() -> int:
