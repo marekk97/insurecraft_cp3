@@ -1,0 +1,10 @@
+.env
+data/raw/
+data/processed/
+data/*.csv
+__pycache__/
+.pytest_cache/
+dbt/insurecraft/target/
+dbt/insurecraft/logs/
+dbt/insurecraft/dbt_packages/
+dbt/insurecraft/.user.yml

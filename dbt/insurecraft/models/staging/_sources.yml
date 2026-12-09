@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: insurecraft_raw
+    description: Raw tables loaded, untouched, by the Airflow extract and load tasks.
+    schema: "{{ env_var('TARGET_SCHEMA') }}"
+    tables:
+      - name: raw_claims
+        description: claims_ops.claims as extracted. Contains duplicates and invalid rows on purpose.
+      - name: raw_claim_payments
+        description: claims_ops.claim_payments as extracted.
+      - name: raw_policyholders
+        description: policyholders.csv as text, plus _source_row (file order).
+      - name: raw_postcodes
+        description: postcodes.io lookups for every valid policyholder postcode.
