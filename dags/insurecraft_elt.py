@@ -74,7 +74,10 @@ def insurecraft_elt():
         # Import load.py 
         from insurecraft_etl import elt_tasks
         return elt_tasks.extract_load_payments()
+<<<<<<< HEAD
 >>>>>>> cp3-elt-start
+=======
+>>>>>>> origin
 
     # TODO 2 (Wednesday afternoon onwards): a BashOperator called dbt_build with
     #         bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
