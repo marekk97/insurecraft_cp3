@@ -8,4 +8,4 @@ dbt/insurecraft/target/
 dbt/insurecraft/logs/
 dbt/insurecraft/dbt_packages/
 dbt/insurecraft/.user.yml
-/.ipynb_checkpoints
+.ipynb_checkpoints/
