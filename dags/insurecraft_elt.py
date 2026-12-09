@@ -88,7 +88,7 @@ def insurecraft_elt():
 
     dbt_build = BashOperator(
         task_id="dbt_build",
-        bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
+        bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir .",
         env=DBT_ENV, append_env=True
     )
 
