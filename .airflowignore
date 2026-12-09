@@ -1,3 +1,4 @@
 run_local.py
 dags/insurecraft_etl
 dbt
+/.ipynb_checkpoints
