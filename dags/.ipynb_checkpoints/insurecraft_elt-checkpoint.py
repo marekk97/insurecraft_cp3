@@ -66,24 +66,51 @@ def insurecraft_elt():
 
     # TODO 1: tasks for extract_load_payments, extract_load_policyholders and lookup_load_postcodes,
     #         following the pattern above.
-<<<<<<< HEAD
-=======
     @task
     def extract_load_payments() -> int:
         # Import load.py 
         from insurecraft_etl import elt_tasks
         return elt_tasks.extract_load_payments()
->>>>>>> cp3-elt-start
+
+    @task
+    def extract_load_policyholders() -> int:
+        from insurecraft_etl import elt_tasks
+        return elt_tasks.extract_load_policyholders()
+
+    @task
+    def lookup_load_postcodes() -> int:
+        from insurecraft_etl import elt_tasks
+        return elt_tasks.lookup_load_postcodes()
 
     # TODO 2 (Wednesday afternoon onwards): a BashOperator called dbt_build with
     #         bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir ."
     #         env=DBT_ENV, append_env=True   (keeps the passwords from .env and adds the dbt output folders)
 
-    # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
+    dbt_build = BashOperator(
+        task_id="dbt_build",
+        bash_command=f"cd {DBT_DIR} && {DBT_BIN} build --profiles-dir .",
+        env=DBT_ENV, append_env=True
+    )
 
+    # TODO 3 (Thursday): a reconcile task calling elt_tasks.reconcile()
+    def reconcile() -> dict:
+        # import the reconcile task
+        from insurecraft_etl import elt_tasks
+        return elt_tasks.reconcile()
+        
     claims = extract_load_claims()
     # TODO 4: dependencies. Postcodes can only be looked up after policyholders are loaded.
     #         dbt_build waits for every load; reconcile runs after dbt_build.
+    payments = extract_load_payments()
+    policyholders = extract_load_policyholders()
+    postcodes = lookup_load_postcodes()
+
+    policyholders >> postcodes
+
+    [claims, payments, policyholders, postcodes] >> dbt_build
+
+    dbt_build >> reconcile()
+    
 
 
 insurecraft_elt()
