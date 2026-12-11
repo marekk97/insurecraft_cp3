@@ -25,13 +25,13 @@ models:
       - name: reported_date
       - name: days_to_report
       - name: status
-         data_tests:
-           - accepted_values:
-               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
-                 values: ['Declined', 'Settled', 'Open', 'Reopened', 'Closed']   
+        data_tests:
+        - accepted_values:
+            arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+                values: ['Declined', 'Settled', 'Open', 'Reopened', 'Closed']   
       - name: days_open
       - name: total_paid
-          data_tests: [not_null]
+        data_tests: [not_null]
       - name: payment_count
              
       
