@@ -20,10 +20,59 @@ standardised as (
             when 'subsidence'        then 'Subsidence'
         end as peril,
         claim_type,
-        status,  -- TODO: map to Open / Settled / Declined / Closed / Reopened the same way ('clsd' means Closed)
+        case lower({{ tidy('status') }})
+            when 'open'     then 'Open'
+            when 'settled'  then 'Settled'
+            when 'declined' then 'Declined'
+            when 'closed'   then 'Closed'
+            when 'clsd'     then 'Closed'
+            when 'reopened' then 'Reopened'
+        end as status,
         description
     from source
+),
+-- Keep only valid claims (same rules as week 3),
+valid as ( 
+    select * from standardised
+    where           peril is not null
+        and        status is not null
+        and     loss_date is not null
+        and reported_date is not null
+        and reported_date >= loss_date
 )
 
--- TODO: keep only valid claims (same rules as week 3), then keep one row per claim_id
-select * from standardised
+--  then keep one row per claim_id
+select distinct on (claim_id)
+    claim_id
+    , policy_id
+    , loss_date
+    , reported_date
+    , closed_date
+    , peril
+    , claim_type
+    , status
+    , description
+from valid
+order by claim_id, reported_date, loss_date
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
