@@ -30,4 +30,4 @@ select distinct on (policy_id)
     , postcode
 from standardised
 where policy_id is not null
-order by policy_id, _source_row
+order by policy_id, source_row
