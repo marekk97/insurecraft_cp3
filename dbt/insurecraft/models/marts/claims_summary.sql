@@ -16,70 +16,39 @@
   and put your salt into the compiled SQL and the logs.
 #}
 
-select 
+with payment_totals_by_claim as (
+    select
+        claim_id,
+        sum(amount)   as total_paid,
+        count(amount) as payment_count
+    from {{ ref('stg_claim_payments') }}
+    group by claim_id
+)
 
-
--- def build_claims_summary(claims: pd.DataFrame, payments: pd.DataFrame, policyholders: pd.DataFrame,
---                          postcodes: pd.DataFrame, as_of: str, salt: str) -> pd.DataFrame:
---     """One row per claim with SUMMARY_COLUMNS (see docs/brief.md for definitions).
-
---     - total_paid and payment_count come from the cleaned payments (0 when a claim has none).
---     - days_to_report = reported_date - loss_date.
---     - days_open = closed_date - reported_date for closed claims, otherwise as_of - reported_date.
---     - policy_ref replaces policy_id.
---     """
---     as_of_date = pd.Timestamp(as_of)
-
---     payment_totals = (
---         payments.groupby("claim_id")["amount"]
---         .agg(total_paid="sum", payment_count="count")
---         .reset_index()
---     )
-
---     df = (
---         claims
---         .merge(policyholders[["policy_id", "product", "postcode"]],
---                on="policy_id", how="inner", validate="many_to_one")
---         .merge(postcodes, on="postcode", how="left", validate="many_to_one")
---         .merge(payment_totals, on="claim_id", how="left", validate="one_to_one")
---     )
-
---     # Claims with no payments: 0, not NaN
---     df["total_paid"] = df["total_paid"].fillna(0).round(2)
---     df["payment_count"] = df["payment_count"].fillna(0).astype(int)
-
---     df["days_to_report"] = (df["reported_date"] - df["loss_date"]).dt.days
-
---     is_closed = df["status"].isin(["Settled", "Declined", "Closed"])
---     end_date = df["closed_date"].where(is_closed, as_of_date)
---     df["days_open"] = (end_date - df["reported_date"]).dt.days
-
---     # Replace policy_id with a pseudonymised reference
---     df["policy_ref"] = df["policy_id"].map(lambda policy_id: pseudonymise(policy_id, salt))
-
---     return df[SUMMARY_COLUMNS].sort_values("claim_id").reset_index(drop=True)
-
-
-
-
--- standardised as (
---     select
---         claim_id,
---         policy_id,
---         loss_date::date      as loss_date,
---         reported_date::date  as reported_date,
---         closed_date::date    as closed_date,
---         case lower({{ tidy('peril') }})
---             when 'escape of water'   then 'Escape of water'
---             when 'storm'             then 'Storm'
---             when 'flood'             then 'Flood'
---             when 'theft'             then 'Theft'
---             when 'fire'              then 'Fire'
---             when 'accidental damage' then 'Accidental damage'
---             when 'subsidence'        then 'Subsidence'
---         end as peril,
---         claim_type,
---         status,  -- TODO: map to Open / Settled / Declined / Closed / Reopened the same way ('clsd' means Closed)
---         description
---     from source
--- )
+select
+    c.claim_id,
+    'PH-' || left(encode(sha256(convert_to('{{ env_var("PSEUDONYM_SALT") }}' || c.policy_id, 'UTF8')), 'hex'), 12) as policy_ref,          
+    ph.product,
+    c.claim_type,
+    c.peril,
+    pc.region,
+    pc.local_authority,
+    pc.latitude,
+    pc.longitude,
+    c.loss_date,
+    c.reported_date,
+    c.reported_date::date - c.loss_date::date as days_to_report,
+    c.status,
+    (
+        case
+            when c.status in ('Settled', 'Declined', 'Closed') then c.closed_date::date
+            else '{{ var("as_of_date") }}'::date
+        end
+    ) - c.reported_date::date as days_open,
+    round(coalesce(pt.total_paid, 0)::numeric, 2) as total_paid,
+    coalesce(pt.payment_count, 0)                 as payment_count
+from {{ ref('stg_claims') }} c
+inner join {{ ref('stg_policyholders') }} ph  on ph.policy_id = c.policy_id
+left join {{ ref('stg_postcodes') }} pc       on pc.postcode = ph.postcode
+left join payment_totals_by_claim pt          on pt.claim_id = c.claim_id
+order by c.claim_id
