@@ -27,7 +27,7 @@ with payment_totals_by_claim as (
 
 select
     c.claim_id,
-    'PH-' || left(encode(sha256(convert_to('{{ env_var("PSEUDONYM_SALT") }}' || c.policy_id, 'UTF8')), 'hex'), 12) as policy_ref,          
+    'PH-' || left(encode(sha256(convert_to('{{ env_var("PSEUDONYM_SALT") }}' || c.policy_id, 'UTF8')), 'hex'), 12) as policy_ref,
     ph.product,
     c.claim_type,
     c.peril,

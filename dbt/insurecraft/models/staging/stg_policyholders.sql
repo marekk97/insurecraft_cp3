@@ -8,8 +8,6 @@
   This hint is a Jinja comment on purpose: dbt would run the macros inside an ordinary -- comment.
 #}
 
--- select 1 as todo  -- TODO: replace this line
-
 -- Standardise the data as much as feasible
 with standardised as (
     select
