@@ -1,6 +1,6 @@
 version: 2
 
-# TODO: add tests for policy_ref (not null), peril and status (accepted_values), total_paid (not null).
+# Added tests for policy_ref (not null), peril and status (accepted_values), total_paid (not null).
 
 models:
   - name: claims_summary
@@ -15,7 +15,7 @@ models:
       - name: peril
         data_tests:
           - accepted_values:
-              arguments: 
+              arguments:
                 values: ['Storm', 'Accidental damage', 'Flood', 'Escape of water', 'Fire', 'Subsidence', 'Theft']
       - name: region
       - name: local_authority
@@ -27,16 +27,9 @@ models:
       - name: status
         data_tests:
           - accepted_values:
-               arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
-                 values: ['Declined', 'Settled', 'Open', 'Reopened', 'Closed']   
+              arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+                values: ['Declined', 'Settled', 'Open', 'Reopened', 'Closed']
       - name: days_open
       - name: total_paid
         data_tests: [not_null]
       - name: payment_count
-             
-      
-
-      
-
-
-

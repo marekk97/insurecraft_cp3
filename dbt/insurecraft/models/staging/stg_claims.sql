@@ -32,7 +32,7 @@ standardised as (
     from source
 ),
 -- Keep only valid claims (same rules as week 3),
-valid as ( 
+valid as (
     select * from standardised
     where           peril is not null
         and        status is not null
@@ -54,25 +54,3 @@ select distinct on (claim_id)
     , description
 from valid
 order by claim_id, reported_date, loss_date
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
