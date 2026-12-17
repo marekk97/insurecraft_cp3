@@ -1,8 +1,7 @@
 snapshots:
   - name: policyholders_snapshot
-    relation: source('insurecraft_raw', 'raw_policyholders')
+    relation: ref('stg_policyholders')
     config:
-      schema: snapshots
       unique_key: policy_id
       strategy: check
       check_cols:
