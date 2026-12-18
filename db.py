@@ -9,8 +9,7 @@ from sqlalchemy.exc import OperationalError
 
 load_dotenv()  # reads .env into os.environ
 
-SETTINGS = ["PGHOST", "PGPORT", "PGDATABASE", "PGUSER", "PGPASSWORD"]
-
+SETTINGS = ["INSURECRAFT_DB_HOST", "INSURECRAFT_DB_PORT", "INSURECRAFT_DB_NAME", "INSURECRAFT_DB_USER", "INSURECRAFT_DB_PASSWORD"]
 
 @st.cache_resource  # one engine, shared by every rerun and every user
 def get_engine():
@@ -23,7 +22,7 @@ def get_engine():
         "postgresql+psycopg",
         username=os.environ["INSURECRAFT_DB_USER"],
         password=os.environ["INSURECRAFT_DB_PASSWORD"],
-        host=os.environ["INSURECRAFT_DB_PORT"],
+        host=os.environ["INSURECRAFT_DB_HOST"],
         port=int(os.environ["INSURECRAFT_DB_PORT"]),
         database=os.environ["INSURECRAFT_DB_NAME"],
     ))
